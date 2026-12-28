@@ -109,33 +109,9 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script>
-(function () {
-	const CDN = 'https://cdn.jsdelivr.net/gh/zjc173198312/jump-jump-box@e975f0c5a8614e778543b9a75bcea84d54ec3a09/';
-	const origFetch = window.fetch.bind(window);
-	window.fetch = function (input, init) {
-		const url = typeof input === 'string' ? input : (input && input.url) || '';
-		const name = url.split('/').pop().split('?')[0];
-		if (name === 'index.wasm' && 'DecompressionStream' in window) {
-			return origFetch(CDN + 'index.wasm.gz', init).then(function (resp) {
-				if (!resp.ok || !resp.body) throw new Error('cdn wasm failed');
-				const stream = resp.body.pipeThrough(new DecompressionStream('gzip'));
-				return new Response(stream, { headers: { 'Content-Type': 'application/wasm' } });
-			}).catch(function () { return origFetch(input, init); });
-		}
-		if (name === 'index.pck') {
-			return origFetch(CDN + 'index.pck', init).then(function (resp) {
-				if (!resp.ok) throw new Error('cdn pck failed');
-				return resp;
-			}).catch(function () { return origFetch(input, init); });
-		}
-		return origFetch(input, init);
-	};
-})();
-		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":172012,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":178284,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
